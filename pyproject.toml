@@ -1,0 +1,108 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "epstein-dataset-rag"
+version = "0.1.0"
+description = "RAG system for analyzing publicly released Epstein investigation documents"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Epstein Dataset Contributors"}
+]
+keywords = ["rag", "document-analysis", "mcp", "embeddings", "search"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+
+dependencies = [
+    "fastapi>=0.109.0",
+    "uvicorn>=0.27.0",
+    "pydantic>=2.5.0",
+    "python-dotenv>=1.0.0",
+    "sqlalchemy>=2.0.0",
+    "aiosqlite>=0.19.0",
+    "PyMuPDF>=1.23.0",
+    "pytesseract>=0.3.10",
+    "google-generativeai>=0.8.0",
+    "spacy>=3.7.0",
+    "lancedb>=0.4.0",
+    "meilisearch>=0.31.0",
+    "mcp>=1.0.0",
+    "httpx>=0.26.0",
+    "rich>=13.7.0",
+    "tqdm>=4.66.0",
+    "numpy>=1.26.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-cov>=4.1.0",
+    "black>=24.1.0",
+    "ruff>=0.1.0",
+    "mypy>=1.8.0",
+]
+full = [
+    "psycopg2-binary>=2.9.9",
+    "qdrant-client>=1.7.0",
+    "ocrmypdf>=16.0.0",
+    "pdf2image>=1.16.3",
+    "pandas>=2.1.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/epstein-dataset/epsteindataset"
+Documentation = "https://github.com/epstein-dataset/epsteindataset#readme"
+Repository = "https://github.com/epstein-dataset/epsteindataset"
+Issues = "https://github.com/epstein-dataset/epsteindataset/issues"
+
+[project.scripts]
+epstein-mcp = "src.mcp_server.server:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310", "py311", "py312"]
+include = '\.pyi?$'
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+]
+ignore = [
+    "E501",  # line too long (handled by black)
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
